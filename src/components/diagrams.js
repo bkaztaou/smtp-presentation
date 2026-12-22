@@ -1,5 +1,8 @@
 /* Reusable technical SVG diagrams for the SMTP protocol presentation. */
 
+import smtpDiagramUrl from '../../static/SMTP-diagram.png';
+import mailArchUrl from '../../static/mail-arch.png';
+
 function markerDefs(prefix) {
   return `
     <defs>
@@ -27,76 +30,11 @@ function markerDefs(prefix) {
 
 export const diagrams = {
   heroEcosystem: `
-    <svg class="diagram-svg" viewBox="0 0 920 270" role="img" aria-label="Complete Internet email transport and access pipeline from sender client to recipient mailbox">
-      ${markerDefs('hero')}
-      <rect x="8" y="8" width="904" height="254" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-      <text x="26" y="34" class="svg-eyebrow" fill="var(--accent-cyan)">END TO END ELECTRONIC MAIL ECOSYSTEM</text>
-
-      <!-- DNS Box at top center -->
-      <rect x="355" y="22" width="210" height="52" fill="var(--svg-surface)" stroke="var(--accent-violet)" stroke-width="1.5" />
-      <text x="460" y="44" text-anchor="middle" class="svg-title" fill="var(--accent-violet)">DNS Authority</text>
-      <text x="460" y="62" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">MX, A, AAAA, SPF, DKIM, DMARC</text>
-
-      <!-- Main flow nodes -->
-      <rect x="26" y="114" width="110" height="74" fill="var(--svg-surface)" stroke="var(--accent-cyan)" stroke-width="1.5" />
-      <text x="81" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">Alice MUA</text>
-      <text x="81" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">Mail Client</text>
-      <text x="81" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-cyan)">Compose</text>
-
-      <rect x="176" y="114" width="116" height="74" fill="var(--svg-surface)" stroke="var(--accent-cyan)" stroke-width="1.5" />
-      <text x="234" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">MSA</text>
-      <text x="234" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">Submission</text>
-      <text x="234" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-emerald)">AUTH + TLS</text>
-
-      <rect x="332" y="114" width="122" height="74" fill="var(--svg-surface)" stroke="var(--accent-amber)" stroke-width="1.5" />
-      <text x="393" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">Sender MTA</text>
-      <text x="393" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">Spool + DKIM</text>
-      <text x="393" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-amber)">Queue</text>
-
-      <rect x="496" y="114" width="122" height="74" fill="var(--svg-surface)" stroke="var(--accent-amber)" stroke-width="1.5" />
-      <text x="557" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">Target MTA</text>
-      <text x="557" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">SPF + DMARC</text>
-      <text x="557" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-emerald)">Verify</text>
-
-      <rect x="654" y="114" width="106" height="74" fill="var(--svg-surface)" stroke="var(--accent-emerald)" stroke-width="1.5" />
-      <text x="707" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">MDA + Store</text>
-      <text x="707" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">Maildir</text>
-      <text x="707" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-emerald)">Atomic Write</text>
-
-      <rect x="794" y="114" width="100" height="74" fill="var(--svg-surface)" stroke="var(--accent-violet)" stroke-width="1.5" />
-      <text x="844" y="142" text-anchor="middle" class="svg-title" fill="var(--svg-text)">Bob MUA</text>
-      <text x="844" y="160" text-anchor="middle" class="svg-small" fill="var(--svg-muted)">Phone + PC</text>
-      <text x="844" y="176" text-anchor="middle" class="svg-badge" fill="var(--accent-violet)">Read + Sync</text>
-
-      <!-- Connecting arrows -->
-      <line x1="136" y1="151" x2="173" y2="151" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#heroArrowCyan)" />
-      <text x="155" y="141" text-anchor="middle" class="svg-tiny" fill="var(--accent-cyan)">465/587</text>
-
-      <line x1="292" y1="151" x2="329" y2="151" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#heroArrowCyan)" />
-      <text x="310" y="141" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Local</text>
-
-      <line x1="454" y1="151" x2="493" y2="151" stroke="var(--accent-amber)" stroke-width="2" marker-end="url(#heroArrowAmber)" />
-      <text x="473" y="141" text-anchor="middle" class="svg-tiny" fill="var(--accent-amber)">Port 25</text>
-
-      <line x1="618" y1="151" x2="651" y2="151" stroke="var(--accent-emerald)" stroke-width="2" marker-end="url(#heroArrowEmerald)" />
-      <text x="635" y="141" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">LMTP</text>
-
-      <line x1="760" y1="151" x2="791" y2="151" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#heroArrowViolet)" />
-      <text x="776" y="141" text-anchor="middle" class="svg-tiny" fill="var(--accent-violet)">993/995</text>
-
-      <!-- DNS queries -->
-      <line x1="393" y1="114" x2="425" y2="76" stroke="var(--accent-violet)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#heroArrowViolet)" />
-      <text x="378" y="96" text-anchor="middle" class="svg-tiny" fill="var(--accent-violet)">MX Lookup</text>
-      <line x1="557" y1="114" x2="500" y2="76" stroke="var(--accent-violet)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#heroArrowViolet)" />
-      <text x="556" y="96" text-anchor="middle" class="svg-tiny" fill="var(--accent-violet)">TXT Checks</text>
-
-      <!-- Bottom domain brackets -->
-      <rect x="26" y="206" width="592" height="36" fill="var(--tint-cyan)" stroke="var(--accent-cyan)" stroke-opacity="0.4" />
-      <text x="322" y="229" text-anchor="middle" class="svg-small" fill="var(--accent-cyan)">SMTP PUSH TRANSPORT (RFC 5321): Reliable store and forward delivery</text>
-
-      <rect x="654" y="206" width="240" height="36" fill="var(--tint-violet)" stroke="var(--accent-violet)" stroke-opacity="0.4" />
-      <text x="774" y="229" text-anchor="middle" class="svg-small" fill="var(--accent-violet)">IMAP / POP3 PULL ACCESS</text>
-    </svg>
+    <img
+      class="diagram-img"
+      src="${smtpDiagramUrl}"
+      alt="Simple mail transfer protocol (SMTP) diagram showing Sender, Sender mail service, Internet, Receiver mail service, POP3/IMAP, and Receiver"
+    />
   `,
 
   tcpStack: `
@@ -321,83 +259,11 @@ export const diagrams = {
   `,
 
   mailRolesArchitecture: `
-    <svg class="diagram-svg" viewBox="0 0 920 310" role="img" aria-label="Mail agent roles architecture showing MUA, MSA, MTA, and MDA trust boundaries">
-      ${markerDefs('roles')}
-      <rect x="8" y="8" width="904" height="294" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-
-      <!-- Domain Zones -->
-      <rect x="24" y="24" width="424" height="260" fill="var(--tint-cyan)" stroke="var(--accent-cyan)" stroke-opacity="0.35" stroke-dasharray="5 3" />
-      <text x="40" y="46" class="svg-eyebrow" fill="var(--accent-cyan)">SENDER DOMAIN (alpha.lab.local)</text>
-
-      <rect x="472" y="24" width="424" height="260" fill="var(--tint-emerald)" stroke="var(--accent-emerald)" stroke-opacity="0.35" stroke-dasharray="5 3" />
-      <text x="488" y="46" class="svg-eyebrow" fill="var(--accent-emerald)">RECIPIENT DOMAIN (beta.lab.local)</text>
-
-      <!-- MUA -->
-      <rect x="40" y="68" width="118" height="148" fill="var(--svg-surface)" stroke="var(--accent-cyan)" stroke-width="1.6" />
-      <text x="99" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-cyan)">MUA</text>
-      <text x="99" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Mail User Agent</text>
-      <text x="99" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Composes MIME</text>
-      <text x="99" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Formats headers</text>
-      <text x="99" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Authenticates</text>
-      <text x="99" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-cyan)">Thunderbird / Mail</text>
-
-      <!-- MSA -->
-      <rect x="180" y="68" width="118" height="148" fill="var(--svg-surface)" stroke="var(--accent-cyan)" stroke-width="1.6" />
-      <text x="239" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-cyan)">MSA</text>
-      <text x="239" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Submission Agent</text>
-      <text x="239" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Enforces SASL AUTH</text>
-      <text x="239" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Checks sender policy</text>
-      <text x="239" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Fixes Date/Msg ID</text>
-      <text x="239" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-cyan)">Ports 465 &amp; 587</text>
-
-      <!-- Outbound MTA -->
-      <rect x="320" y="68" width="114" height="148" fill="var(--svg-surface)" stroke="var(--accent-amber)" stroke-width="1.6" />
-      <text x="377" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-amber)">Sender MTA</text>
-      <text x="377" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Transfer Agent</text>
-      <text x="377" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Signs DKIM</text>
-      <text x="377" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Queries DNS MX</text>
-      <text x="377" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Manages Queue</text>
-      <text x="377" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-amber)">Postfix / Exim</text>
-
-      <!-- Inbound MTA -->
-      <rect x="488" y="68" width="122" height="148" fill="var(--svg-surface)" stroke="var(--accent-amber)" stroke-width="1.6" />
-      <text x="549" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-amber)">Target MTA</text>
-      <text x="549" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Inbound MX</text>
-      <text x="549" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Validates SPF</text>
-      <text x="549" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Checks DKIM/DMARC</text>
-      <text x="549" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Filters spam</text>
-      <text x="549" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-amber)">Port 25 Listen</text>
-
-      <!-- MDA -->
-      <rect x="632" y="68" width="118" height="148" fill="var(--svg-surface)" stroke="var(--accent-emerald)" stroke-width="1.6" />
-      <text x="691" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-emerald)">MDA</text>
-      <text x="691" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Delivery Agent</text>
-      <text x="691" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Runs Sieve rules</text>
-      <text x="691" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Checks quota</text>
-      <text x="691" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Writes to disk</text>
-      <text x="691" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-emerald)">Dovecot LMTP</text>
-
-      <!-- Mailbox -->
-      <rect x="772" y="68" width="108" height="148" fill="var(--svg-surface)" stroke="var(--accent-violet)" stroke-width="1.6" />
-      <text x="826" y="94" text-anchor="middle" class="svg-title" fill="var(--accent-violet)">Mail Store</text>
-      <text x="826" y="114" text-anchor="middle" class="svg-small" fill="var(--svg-text)">User Mailbox</text>
-      <text x="826" y="140" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Maildir folders</text>
-      <text x="826" y="156" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">Served via IMAP</text>
-      <text x="826" y="172" text-anchor="middle" class="svg-tiny" fill="var(--svg-muted)">or POP3</text>
-      <text x="826" y="200" text-anchor="middle" class="svg-tiny" fill="var(--accent-violet)">Ports 993 / 995</text>
-
-      <!-- Arrows -->
-      <line x1="158" y1="142" x2="177" y2="142" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#rolesArrowCyan)" />
-      <line x1="298" y1="142" x2="317" y2="142" stroke="var(--accent-cyan)" stroke-width="2" marker-end="url(#rolesArrowCyan)" />
-      <line x1="434" y1="142" x2="485" y2="142" stroke="var(--accent-amber)" stroke-width="2.2" marker-end="url(#rolesArrowAmber)" />
-      <text x="460" y="131" text-anchor="middle" class="svg-tiny" fill="var(--accent-amber)">SMTP 25</text>
-      <line x1="610" y1="142" x2="629" y2="142" stroke="var(--accent-emerald)" stroke-width="2" marker-end="url(#rolesArrowEmerald)" />
-      <line x1="750" y1="142" x2="769" y2="142" stroke="var(--accent-violet)" stroke-width="2" marker-end="url(#rolesArrowViolet)" />
-
-      <!-- Trust boundary captions -->
-      <text x="236" y="254" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Authenticated submission trust zone</text>
-      <text x="684" y="254" text-anchor="middle" class="svg-small" fill="var(--svg-text)">Untrusted Internet intake hardened by SPF, DKIM, DMARC</text>
-    </svg>
+    <img
+      class="diagram-img"
+      src="${mailArchUrl}"
+      alt="Mail architecture diagram showing MUA, MSA, MTA, and MDA with SMTP and POP/IMAP flows"
+    />
   `,
 
   spoolQueueLifecycle: `
