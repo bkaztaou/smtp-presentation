@@ -70,7 +70,9 @@ function renderSlideBody(slide) {
       .join('');
     const roadmapCards = (slide.highlights || [])
       .map((item, idx) => {
-        const chapter = CHAPTERS[idx + 1];
+        const chapter = item.chapterId
+          ? CHAPTERS.find((c) => c.id === item.chapterId)
+          : CHAPTERS[idx + 1];
         const target = chapter ? chapter.startSlide : 0;
         return `
           <button type="button" class="roadmap-card" data-jump="${target}">
@@ -87,6 +89,33 @@ function renderSlideBody(slide) {
         <div class="hero-rfcs">${rfcPills}</div>
         ${diagramHtml}
         <div class="roadmap-grid">${roadmapCards}</div>
+      </div>
+    `;
+  }
+
+  if (slide.layout === 'conclusion') {
+    const takeawayCards = (slide.takeaways || [])
+      .map((item) => `
+        <article class="takeaway-card">
+          <span class="takeaway-badge">${escapeHtml(item.badge)}</span>
+          <h3 class="takeaway-title">${escapeHtml(item.title)}</h3>
+          <p class="takeaway-text">${escapeHtml(item.text)}</p>
+        </article>
+      `)
+      .join('');
+    const closing = slide.closing || {};
+
+    return `
+      <div class="conclusion-layout">
+        ${diagramHtml}
+        <div class="takeaway-grid">${takeawayCards}</div>
+        <div class="closing-banner">
+          <div class="closing-main">
+            <h2 class="closing-headline">${escapeHtml(closing.headline || 'Thank You')}</h2>
+            <span class="closing-subline">${escapeHtml(closing.subline || 'Questions & Discussion')}</span>
+          </div>
+          <div class="closing-meta">${escapeHtml(closing.meta || '')}</div>
+        </div>
       </div>
     `;
   }
@@ -457,21 +486,68 @@ export class PresentationDeck {
       history.replaceState(null, '', `#${slide.id}`);
     }
 
-    this.stageEl.innerHTML = `
-      <article class="slide-card slide-enter" data-layout="${slide.layout}">
-        <header class="slide-head">
-          <div class="slide-meta">
-            <span class="chapter-tag">${escapeHtml(slide.chapterLabel)}</span>
-            <span class="slide-index-tag">Slide ${index + 1} of ${SLIDES.length}</span>
+    if (slide.layout === 'cover') {
+      const meta = slide.coverMeta || {};
+      this.stageEl.innerHTML = `
+        <article class="slide-card cover-card slide-enter" data-layout="cover">
+          <div class="cover-top">
+            <div class="cover-school-badge">
+              <span class="cover-school-label">Institution</span>
+              <strong class="cover-school-name">${escapeHtml(meta.school || '')}</strong>
+            </div>
+            <span class="cover-doc-type">${escapeHtml(meta.documentType || 'Page de Garde')}</span>
           </div>
-          <h1 class="slide-title">${escapeHtml(slide.title)}</h1>
-          <p class="slide-subtitle">${escapeHtml(slide.subtitle)}</p>
-        </header>
-        <div class="slide-body">
-          ${renderSlideBody(slide)}
-        </div>
-      </article>
-    `;
+
+          <div class="cover-center">
+            <span class="cover-eyebrow">PROJECT PRESENTATION</span>
+            <h1 class="cover-title">${escapeHtml(slide.title)}</h1>
+            <p class="cover-subtitle">${escapeHtml(slide.subtitle)}</p>
+          </div>
+
+          <div class="cover-meta-grid">
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">Author</span>
+              <strong class="cover-meta-value">${escapeHtml(meta.author || '')}</strong>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">Professor</span>
+              <strong class="cover-meta-value">${escapeHtml(meta.professor || '')}</strong>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">School</span>
+              <strong class="cover-meta-value">${escapeHtml(meta.school || '')}</strong>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">Project</span>
+              <strong class="cover-meta-value">${escapeHtml(meta.project || '')}</strong>
+            </div>
+          </div>
+
+          <div class="cover-footer">
+            <span class="cover-hint">Use Arrow Keys or Space to navigate</span>
+            <button type="button" class="nav-btn nav-btn-primary cover-start-btn" data-jump="1">
+              Start Presentation &rarr;
+            </button>
+          </div>
+        </article>
+      `;
+    } else {
+      this.stageEl.innerHTML = `
+        <article class="slide-card slide-enter" data-layout="${slide.layout}">
+          <header class="slide-head">
+            <div class="slide-meta">
+              <span class="chapter-tag">${escapeHtml(slide.chapterLabel)}</span>
+              <span class="slide-index-tag">Slide ${index + 1} of ${SLIDES.length}</span>
+            </div>
+            <h1 class="slide-title">${escapeHtml(slide.title)}</h1>
+            <p class="slide-subtitle">${escapeHtml(slide.subtitle)}</p>
+          </header>
+          <div class="slide-body">
+            ${renderSlideBody(slide)}
+          </div>
+        </article>
+      `;
+    }
 
     this.stageEl.scrollTop = 0;
 
